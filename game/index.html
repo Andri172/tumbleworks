@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tumbleworks — a physics sandbox</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #14181f; color: #e8ecf1; font-family: "Segoe UI", system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; }
+  header { width: 1280px; max-width: 100%; padding: 10px 12px 8px; }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  h1 { font-size: 22px; letter-spacing: 2px; color: #f4a259; margin-right: 6px; }
+  h1 span { color: #e8ecf1; }
+  .group { display: flex; gap: 4px; align-items: center; background: #1e242e; border: 1px solid #333c49; border-radius: 8px; padding: 4px; }
+  .group label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #8b96a5; padding: 0 4px; }
+  button { background: #2a313d; color: #e8ecf1; border: 1px solid #3d4655; border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+  button:hover { background: #354050; }
+  button.active { background: #f4a259; color: #1d232c; border-color: #f4a259; font-weight: 600; }
+  #meta { margin-left: auto; font-size: 13px; color: #8b96a5; display: flex; gap: 12px; }
+  #stage { width: 1280px; max-width: 100%; height: auto; display: block; background: #232a35; border-top: 1px solid #333c49; }
+  footer { width: 1280px; max-width: 100%; padding: 8px 12px 14px; font-size: 13px; color: #8b96a5; }
+  footer b { color: #c8d0da; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>TUMBLE<span>WORKS</span></h1>
+    <div class="group">
+      <label>Tool</label>
+      <button data-tool="drag" class="active">🖱 Drag</button>
+      <button data-tool="crate">📦 Crate</button>
+      <button data-tool="plank">🪵 Plank</button>
+      <button data-tool="ball">🔴 Ball</button>
+      <button data-tool="bomb">💣 Blast</button>
+    </div>
+    <div class="group">
+      <label>Build</label>
+      <button data-preset="tower">Tower</button>
+      <button data-preset="pyramid">Pyramid</button>
+      <button data-preset="bridge">Bridge</button>
+      <button data-preset="cart">Cart</button>
+      <button data-preset="castle">Castle</button>
+    </div>
+    <div class="group">
+      <button id="btn-pause">⏸ Pause</button>
+      <button id="btn-shake">🫨 Shake</button>
+      <button id="btn-clear">🧹 Clear</button>
+    </div>
+    <div id="meta"><span id="count">0 parts</span><span id="state">running</span></div>
+  </div>
+</header>
+<canvas id="stage" width="1280" height="720"></canvas>
+<footer>
+  <b>Build:</b> pick a tool and click the yard to drop parts — or drop in a whole Tower, Bridge, Cart or Castle.
+  <b>Play:</b> drag parts with the mouse, <b>Blast</b> a stack apart, <b>Shake</b> the ground.
+  Keys: <b>1–5</b> tools, <b>Space</b> pause, <b>S</b> shake, <b>C</b> clear.
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
